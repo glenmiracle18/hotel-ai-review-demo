@@ -115,14 +115,14 @@ export function ReviewAnalyzer() {
   const isOverLimit = characterCount > MAX_REVIEW_LENGTH;
 
   return (
-    <div className="flex flex-col min-h-screen bg-neutral-50">
+    <div className="flex flex-col min-h-screen bg-background">
 
       {/* Header */}
       <div className="text-center py-8">
-        <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-3 tracking-tight leading-tight">
+        <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3 tracking-tight leading-tight">
           Hotel Review Smart Snippet Matcher
         </h1>
-        <p className="text-neutral-600 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+        <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
           Analyze guest reviews and find matching response templates using AI
         </p>
       </div>
@@ -132,9 +132,9 @@ export function ReviewAnalyzer() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full">
           {/* Analysis Section - Smaller Column */}
           <div className="lg:col-span-1">
-            <Card className="border border-neutral-200 bg-white h-fit">
+            <Card className="border border-border bg-card h-fit">
               <CardHeader className="pb-3">
-                <CardTitle className="text-base text-neutral-900">Analysis</CardTitle>
+                <CardTitle className="text-base text-card-foreground">Analysis</CardTitle>
               </CardHeader>
               <CardContent className="pt-0">
                 <AnimatePresence mode="wait">
@@ -210,14 +210,14 @@ export function ReviewAnalyzer() {
 
           {/* Results Section - Larger Column */}
           <div className="lg:col-span-2">
-            <Card className="border border-neutral-200 bg-white h-full">
+            <Card className="border border-border bg-card h-full">
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <CardTitle className="text-base flex items-center gap-2 text-neutral-900">
+                    <CardTitle className="text-base flex items-center gap-2 text-card-foreground">
                       Matched Snippets
                       {result && (
-                        <span className="text-xs font-mono text-neutral-500">
+                        <span className="text-xs font-mono text-muted-foreground">
                           ({result.matched_snippets.length})
                         </span>
                       )}
@@ -301,7 +301,7 @@ export function ReviewAnalyzer() {
                 animate={{ opacity: 1, y: 0 }}
                 className="space-y-3"
               >
-                <p className="text-sm text-neutral-700 text-center mb-4">
+                <p className="text-sm text-foreground text-center mb-4">
                   Try one of these sample reviews:
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -317,8 +317,8 @@ export function ReviewAnalyzer() {
                       }}
                       className={`p-4 text-sm text-left border rounded-lg transition-colors leading-relaxed ${
                         reviewText === review 
-                          ? 'bg-emerald-50 border-emerald-200 hover:bg-emerald-100 text-neutral-800' 
-                          : 'bg-white border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50 text-neutral-800'
+                          ? 'bg-accent/50 border-accent-foreground/20 hover:bg-accent/60 text-accent-foreground' 
+                          : 'bg-card border-border hover:border-border/60 hover:bg-muted/50 text-card-foreground'
                       }`}
                     >
                       {review.slice(0, 120)}...
@@ -344,7 +344,7 @@ export function ReviewAnalyzer() {
                 value={reviewText}
                 onChange={(e) => setReviewText(e.target.value)}
                 placeholder="Paste a hotel guest review here..."
-                className="min-h-[120px] resize-none pr-16 pb-8 text-base border-neutral-200 bg-white text-neutral-900"
+                className="min-h-[120px] resize-none pr-16 pb-8 text-base border-input bg-background text-foreground"
                 disabled={isAnalyzing}
               />
               
