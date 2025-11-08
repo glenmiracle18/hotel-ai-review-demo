@@ -21,7 +21,7 @@ export function TopicBadge({ topic, index }: TopicBadgeProps) {
     >
       <Badge 
         variant="secondary" 
-        className="text-xs font-mono bg-neutral-100 text-neutral-700 border-neutral-200 hover:bg-neutral-200 transition-colors"
+        className="text-xs font-mono bg-secondary text-secondary-foreground border-secondary/20 hover:bg-secondary/80 transition-colors"
       >
         {topic}
       </Badge>

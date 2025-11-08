@@ -70,21 +70,52 @@ const StackIcon = () => (
 );
 
 const LoadingSpinner = () => (
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    width="16" 
-    height="16" 
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
     viewBox="0 0 18 18"
     className="animate-spin"
   >
-    <path d="M9,5c-.414,0-.75-.336-.75-.75V1.75c0-.414,.336-.75,.75-.75s.75,.336,.75,.75v2.5c0,.414-.336,.75-.75,.75Z" fill="currentColor"></path>
-    <path d="M12.359,6.391c-.192,0-.384-.073-.53-.22-.293-.293-.293-.768,0-1.061l1.768-1.768c.293-.293,.768-.293,1.061,0s.293,.768,0,1.061l-1.768,1.768c-.146,.146-.338,.22-.53,.22Z" opacity=".88" fill="currentColor"></path>
-    <path d="M16.25,9.75h-2.5c-.414,0-.75-.336-.75-.75s.336-.75,.75-.75h2.5c.414,0,.75,.336,.75,.75s-.336,.75-.75,.75Z" opacity=".75" fill="currentColor"></path>
-    <path d="M14.126,14.876c-.192,0-.384-.073-.53-.22l-1.768-1.768c-.293-.293-.293-.768,0-1.061s.768-.293,1.061,0l1.768,1.768c.293,.293,.293,.768,0,1.061-.146,.146-.338,.22-.53,.22Z" opacity=".63" fill="currentColor"></path>
-    <path d="M9,17c-.414,0-.75-.336-.75-.75v-2.5c0-.414,.336-.75,.75-.75s.75,.336,.75,.75v2.5c0,.414-.336,.75-.75,.75Z" opacity=".5" fill="currentColor"></path>
-    <path d="M3.874,14.876c-.192,0-.384-.073-.53-.22-.293-.293-.293-.768,0-1.061l1.768-1.768c.293-.293,.768-.293,1.061,0s.293,.768,0,1.061l-1.768,1.768c-.146,.146-.338,.22-.53,.22Z" opacity=".38" fill="currentColor"></path>
-    <path d="M4.25,9.75H1.75c-.414,0-.75-.336-.75-.75s.336-.75,.75-.75h2.5c.414,0,.75,.336,.75,.75s-.336,.75-.75,.75Z" opacity=".25" fill="currentColor"></path>
-    <path d="M5.641,6.391c-.192,0-.384-.073-.53-.22l-1.768-1.768c-.293-.293-.293-.768,0-1.061s.768-.293,1.061,0l1.768,1.768c.293,.293,.293,.768,0,1.061-.146,.146-.338,.22-.53,.22Z" opacity=".13" fill="currentColor"></path>
+    <path
+      d="M9,5c-.414,0-.75-.336-.75-.75V1.75c0-.414,.336-.75,.75-.75s.75,.336,.75,.75v2.5c0,.414-.336,.75-.75,.75Z"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M12.359,6.391c-.192,0-.384-.073-.53-.22-.293-.293-.293-.768,0-1.061l1.768-1.768c.293-.293,.768-.293,1.061,0s.293,.768,0,1.061l-1.768,1.768c-.146,.146-.338,.22-.53,.22Z"
+      opacity=".88"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M16.25,9.75h-2.5c-.414,0-.75-.336-.75-.75s.336-.75,.75-.75h2.5c.414,0,.75,.336,.75,.75s-.336,.75-.75,.75Z"
+      opacity=".75"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M14.126,14.876c-.192,0-.384-.073-.53-.22l-1.768-1.768c-.293-.293-.293-.768,0-1.061s.768-.293,1.061,0l1.768,1.768c.293,.293,.293,.768,0,1.061-.146,.146-.338,.22-.53,.22Z"
+      opacity=".63"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M9,17c-.414,0-.75-.336-.75-.75v-2.5c0-.414,.336-.75,.75-.75s.75,.336,.75,.75v2.5c0,.414-.336,.75-.75,.75Z"
+      opacity=".5"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M3.874,14.876c-.192,0-.384-.073-.53-.22-.293-.293-.293-.768,0-1.061l1.768-1.768c.293-.293,.768-.293,1.061,0s.293,.768,0,1.061l-1.768,1.768c-.146,.146-.338,.22-.53,.22Z"
+      opacity=".38"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M4.25,9.75H1.75c-.414,0-.75-.336-.75-.75s.336-.75,.75-.75h2.5c.414,0,.75,.336,.75,.75s-.336,.75-.75,.75Z"
+      opacity=".25"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M5.641,6.391c-.192,0-.384-.073-.53-.22l-1.768-1.768c-.293-.293-.293-.768,0-1.061s.768-.293,1.061,0l1.768,1.768c.293,.293,.293,.768,0,1.061-.146,.146-.338,.22-.53,.22Z"
+      opacity=".13"
+      fill="currentColor"
+    ></path>
   </svg>
 );
 
@@ -233,12 +264,12 @@ export function SnippetManagement() {
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetTrigger asChild>
           <Button
-            variant="ghost"
+            variant="default"
             size="sm"
-            className="gap-1 text-xs text-neutral-600 hover:text-neutral-900 h-7 px-2"
+            className="gap-2 text-sm h-8 px-4 bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm"
           >
             <StackIcon />
-            Manage
+            Manage Snippets
           </Button>
         </SheetTrigger>
 
@@ -280,7 +311,7 @@ export function SnippetManagement() {
                   transition={{ duration: 0.2 }}
                   className="flex-shrink-0"
                 >
-                  <Card className="border border-emerald-200">
+                  <Card className="border border-primary/60 ">
                     <CardHeader className="pb-3">
                       <CardTitle className="text-base">
                         {isCreating ? "Create New Snippet" : "Edit Snippet"}
@@ -484,22 +515,17 @@ export function SnippetManagement() {
       </Sheet>
 
       {/* Delete Confirmation Dialog */}
-      <Dialog
-        open={deleteId !== null}
-        onOpenChange={() => setDeleteId(null)}
-      >
+      <Dialog open={deleteId !== null} onOpenChange={() => setDeleteId(null)}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>Delete Snippet</DialogTitle>
             <DialogDescription>
-              Are you sure you want to delete this snippet? This action cannot be undone.
+              Are you sure you want to delete this snippet? This action cannot
+              be undone.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">
-            <Button 
-              variant="outline" 
-              onClick={() => setDeleteId(null)}
-            >
+            <Button variant="outline" onClick={() => setDeleteId(null)}>
               Cancel
             </Button>
             <Button

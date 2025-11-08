@@ -1,48 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
+import { MOCK_REVIEWS } from './mockReviews';
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
-
-// Mock review data - in a real implementation, this would come from your database
-const MOCK_REVIEWS = [
-  {
-    id: '1',
-    content: 'The breakfast was absolutely amazing! They had a wide variety of options including fresh fruits, pastries, and hot dishes. The staff was very attentive and refilled everything quickly.',
-    hotel: 'Grand Palace Hotel',
-    rating: 5,
-    date: '2024-01-15',
-  },
-  {
-    id: '2',
-    content: 'Room service was excellent, but the breakfast buffet was disappointing. Limited options and everything seemed to sit out too long.',
-    hotel: 'Ocean View Resort',
-    rating: 3,
-    date: '2024-01-20',
-  },
-  {
-    id: '3',
-    content: 'Customer service here is top-notch. The front desk staff went above and beyond to help us with directions and restaurant recommendations.',
-    hotel: 'City Center Inn',
-    rating: 5,
-    date: '2024-01-22',
-  },
-  {
-    id: '4',
-    content: 'The breakfast was terrible - cold eggs, stale pastries, and the coffee was awful. Would not recommend staying here if breakfast is important to you.',
-    hotel: 'Mountain Lodge',
-    rating: 2,
-    date: '2024-01-25',
-  },
-  {
-    id: '5',
-    content: 'Great location and friendly staff. The breakfast had good variety and quality. Clean rooms and excellent housekeeping service.',
-    hotel: 'Riverside Boutique',
-    rating: 4,
-    date: '2024-01-28',
-  },
-];
 
 function searchReviews(question: string, selectedHotels: string[]) {
   // Simple keyword-based search - in a real implementation, you'd use vector embeddings
@@ -139,6 +101,7 @@ Guidelines:
 - Be concise but thorough
 - If no reviews match well, politely say so
 - Maintain conversation context if provided
+- Use tables when making comparisons between hotels or features to organize information clearly
 
 Matched Reviews:
 ${reviewsContext}

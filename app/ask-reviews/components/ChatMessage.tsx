@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Card } from '@/components/ui/card';
 import { Loader2 } from 'lucide-react';
+import { MarkdownRenderer } from './MarkdownRenderer';
 
 interface Message {
   id: string;
@@ -64,9 +65,13 @@ export function ChatMessage({ message }: ChatMessageProps) {
               </div>
             ) : (
               <div className="space-y-3">
-                <p className="text-foreground leading-relaxed whitespace-pre-wrap">
-                  {message.content}
-                </p>
+                {isUser ? (
+                  <p className="text-foreground leading-relaxed whitespace-pre-wrap">
+                    {message.content}
+                  </p>
+                ) : (
+                  <MarkdownRenderer content={message.content} />
+                )}
                 
                 {message.matchedReviews && message.matchedReviews.length > 0 && (
                   <div className="border-t border-border pt-3">

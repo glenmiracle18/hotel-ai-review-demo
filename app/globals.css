@@ -220,3 +220,24 @@ div {
     font-variant-numeric: tabular-nums;
     font-feature-settings: "tnum";
 }
+
+/* Hide scrollbar for follow-up questions */
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Custom dashed border with larger dashes */
+.border-dashed-lg {
+    border-style: dashed;
+    border-image: repeating-linear-gradient(to bottom, 
+        hsl(var(--border)) 0px, 
+        hsl(var(--border)) 16px, 
+        transparent 16px, 
+        transparent 32px
+    ) 1;
+}
