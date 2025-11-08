@@ -1,95 +1,137 @@
 # Hotel Review Smart Snippet Matcher
 
-A Next.js application that uses RAG (Retrieval-Augmented Generation) to match hotel guest reviews with appropriate response templates using OpenAI embeddings and Pinecone vector database.
+A powerful AI-driven platform for hotel administrators to analyze guest reviews and find matching response templates, plus a conversational interface to query review data using natural language.
 
 ## Features
 
-- **AI-Powered Analysis**: Extracts topics and sentiment from hotel reviews using OpenAI GPT-3.5
-- **Vector Search**: Uses OpenAI text-embedding-ada-002 and Pinecone for semantic similarity matching
-- **Smart Response Templates**: Pre-built library of 25+ hotel response snippets for common issues
-- **Real-time Matching**: Shows similarity scores and matched keywords for transparency
-- **Modern UI**: Clean, minimal interface inspired by modern chat applications
+### 🔍 Smart Snippet Matcher
+- **AI-Powered Analysis**: Automatically extracts topics and sentiment from guest reviews
+- **Vector Similarity Matching**: Uses OpenAI embeddings and Pinecone for semantic search
+- **Brand Voice Customization**: 5 different response tones (Professional, Friendly, Empathetic, etc.)
+- **Real-time Processing**: Fast analysis with processing time metrics
+- **Template Management**: Full CRUD operations for response snippets
 
-## Setup
+### 💬 Ask Reviews Anything
+- **Natural Language Queries**: Chat interface to explore review data
+- **Smart Follow-up Questions**: Context-aware suggestions for deeper insights
+- **Hotel Filtering**: Query specific properties or all hotels
+- **Markdown Responses**: Rich formatted answers with tables for comparisons
+- **Admin-Focused Insights**: Questions tailored for operational improvements
 
-### 1. Environment Variables
+## Tech Stack
 
-Create a `.env.local` file in the root directory:
+- **Frontend**: Next.js 14 (App Router), TypeScript, Tailwind CSS
+- **UI Components**: shadcn/ui with custom theming
+- **Animations**: Framer Motion for smooth interactions
+- **AI/ML**: OpenAI GPT-3.5-turbo, text-embedding-ada-002
+- **Vector Database**: Pinecone for semantic search
+- **Styling**: Custom oklch color space theming, dashed borders, minimal design
 
-```env
-# OpenAI Configuration
-OPENAI_API_KEY=your_openai_api_key_here
+## Getting Started
 
-# Pinecone Configuration
-PINECONE_API_KEY=your_pinecone_api_key_here
-PINECONE_INDEX_NAME=hotel-snippets
-```
+### Prerequisites
 
-### 2. Install Dependencies
+- Node.js 18+
+- OpenAI API key
+- Pinecone API key and index
 
-```bash
-npm install
-```
+### Installation
 
-### 3. Seed the Database
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/your-username/snippet-matcher.git
+   cd snippet-matcher
+   ```
 
-Run the seeding script to populate Pinecone with hotel response snippets:
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run seed
-```
+3. **Set up environment variables**
+   ```bash
+   cp .env.example .env.local
+   ```
 
-This will:
-- Create a Pinecone index if it doesn't exist
-- Generate embeddings for 25+ hotel response templates
-- Upload the vectors to Pinecone with metadata
-- Provide progress updates and final statistics
+   Add your API keys:
+   ```env
+   OPENAI_API_KEY=your_openai_api_key
+   PINECONE_API_KEY=your_pinecone_api_key
+   PINECONE_INDEX_NAME=your_index_name
+   ```
 
-### 4. Start Development
+4. **Seed the database** (optional)
+   ```bash
+   npm run seed
+   ```
 
-```bash
-npm run dev
-```
+5. **Run the development server**
+   ```bash
+   npm run dev
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
+6. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
 ## Usage
 
-1. **Try Sample Reviews**: Click on any of the provided sample reviews to test the system
-2. **Custom Reviews**: Enter your own hotel review text in the input field
-3. **Analyze**: Click the send button or press `⌘+Enter` to analyze
-4. **Review Results**: View extracted topics, sentiment, and matched response templates with similarity scores
+### Snippet Matcher
 
-## Technology Stack
+1. **Analyze Reviews**: Paste a guest review in the input area
+2. **View Analysis**: See extracted topics, sentiment, and processing time
+3. **Browse Matches**: Review AI-suggested response templates with similarity scores
+4. **Customize Voice**: Select from 5 brand voice options to adjust response tone
+5. **Manage Templates**: Add, edit, or delete response snippets
 
-- **Frontend**: Next.js 14, React, TypeScript, Tailwind CSS
-- **UI Components**: shadcn/ui, Framer Motion
-- **AI/ML**: OpenAI GPT-3.5-turbo, text-embedding-ada-002
-- **Vector Database**: Pinecone
-- **Deployment**: Ready for Vercel deployment
+### Ask Reviews Interface
 
-## API Routes
+1. **Natural Queries**: Ask questions like "What do guests say about breakfast quality?"
+2. **Filter Hotels**: Use the hotel selector to focus on specific properties
+3. **Follow-up Questions**: Click suggested follow-ups for deeper insights
+4. **Review Matches**: See relevant reviews highlighted on the right panel
 
-- `POST /api/analyze-review` - Extracts topics and creates embeddings from review text
-- `POST /api/snippets` - Finds matching response templates using vector similarity
+## Key Components
 
-## Scripts
+### API Endpoints
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run seed` - Seed Pinecone database with snippets
-- `npm run lint` - Run ESLint
+- `/api/analyze-review` - Extracts topics and generates embeddings
+- `/api/snippets` - Handles snippet CRUD and similarity matching
+- `/api/ask-reviews` - Processes natural language queries
 
-## Sample Response Categories
+### Core Features
 
-The system includes responses for:
-- **Amenity Issues**: WiFi, AC, room size, bed comfort, pool access
-- **Service Problems**: Staff behavior, housekeeping, front desk delays
-- **Location Concerns**: Street noise, construction, parking, distance to attractions
-- **Facility Maintenance**: Elevator issues, gym equipment, lighting
+- **Vector Embeddings**: 1536-dimensional OpenAI embeddings for semantic search
+- **Topic Extraction**: AI-powered categorization of review content
+- **Brand Voice System**: Customizable response tones and styles
+- **Real-time Matching**: Fast similarity scoring and ranking
+- **Responsive Design**: Mobile-friendly interface with adaptive layouts
 
-Each response template includes:
-- Professional, empathetic tone
-- Specific solutions and remedies
-- Compensation offers where appropriate
-- Clear next steps for resolution
+## Design Philosophy
+
+- **Minimal & Clean**: Flat design without shadows or gradients
+- **Consistent Theming**: Custom oklch color space with primary/secondary variants
+- **Smooth Animations**: Framer Motion for buttery interactions
+- **Admin-Focused**: Built specifically for hotel operational teams
+- **Performance First**: Optimized for fast analysis and smooth UX
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Support
+
+For support and questions:
+- Create an issue in this repository
+- Contact the development team
+
+---
+
+Built with ❤️ by @glenmiracle18
