@@ -60,6 +60,7 @@ export function AskReviewsInterface() {
   const [isLoading, setIsLoading] = useState(false);
   const [selectedHotels, setSelectedHotels] = useState<string[]>(["all"]);
   const [reviewsAnalyzed, setReviewsAnalyzed] = useState(2847);
+  const [showMobileReviews, setShowMobileReviews] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -285,19 +286,19 @@ export function AskReviewsInterface() {
     <div className="flex flex-col h-screen bg-background overflow-hidden">
       {/* Header */}
       <div className="border-b border-dashed-lg border-border bg-card">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-semibold text-foreground">
+              <h1 className="text-lg sm:text-xl lg:text-2xl font-semibold text-foreground">
                 Ask Reviews Anything
               </h1>
-              <p className="text-sm text-muted-foreground mt-1">
+              <p className="text-xs sm:text-sm text-muted-foreground mt-1">
                 Query hotel reviews using natural language
               </p>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Database className="w-4 h-4" />
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+              <div className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
+                <Database className="w-3 h-3 sm:w-4 sm:h-4" />
                 <span>
                   Reviews analyzed: {reviewsAnalyzed.toLocaleString()}
                 </span>
@@ -314,9 +315,9 @@ export function AskReviewsInterface() {
       {/* Main Content */}
       <div className="flex flex-1 max-w-7xl mx-auto w-full overflow-hidden">
         {/* Chat Interface - Left Side */}
-        <div className="w-[calc(100%-384px)] flex flex-col border-r border-dashed-lg border-border h-full">
+        <div className="w-full lg:w-[calc(100%-384px)] flex flex-col lg:border-r border-dashed-lg border-border h-full">
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-6">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6">
             {messages.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full text-center">
                 <div className="w-12 h-12 text-muted-foreground mb-4 flex items-center justify-center">
@@ -332,21 +333,19 @@ export function AskReviewsInterface() {
 
                 {/* Suggestions */}
                 <div className="max-w-2xl">
-                  <div className="flex flex-wrap gap-2 justify-center">
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2 justify-center">
                     {[
-                      "Which hotels offer the best spa and wellness services?",
-                      "Tell me about guest experiences with breakfast quality",
-                      "What do reviews say about pet-friendly accommodations?",
-                      "How reliable is the WiFi across different hotels?",
-                      "Which properties have issues with maintenance or cleanliness?",
-                      "What are guests saying about customer service responses?",
-                      "Compare the pool and recreational facilities",
-                      "Are there any noise or construction complaints?",
+                      "Best spa services?",
+                      "Breakfast quality?",
+                      "Pet-friendly hotels?",
+                      "WiFi reliability?",
+                      "Maintenance issues?",
+                      "Customer service?",
                     ].map((suggestion, index) => (
                       <button
                         key={index}
                         onClick={() => setInputValue(suggestion)}
-                        className="px-3 py-1.5 text-sm bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground rounded-full transition-colors"
+                        className="px-2 sm:px-3 py-1 sm:py-1.5 text-xs bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground rounded-full transition-colors"
                       >
                         {suggestion}
                       </button>
@@ -366,7 +365,7 @@ export function AskReviewsInterface() {
 
           {/* Input Area - Left Side Only */}
           <div className="border-t border-dashed-lg border-border">
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
               {/* Follow-up Questions */}
               {currentFollowUpQuestions.length > 0 && (
                 <div className="mb-4">
@@ -380,7 +379,7 @@ export function AskReviewsInterface() {
                       <button
                         key={index}
                         onClick={() => setInputValue(question)}
-                        className="flex-shrink-0 px-3 py-1.5 text-sm bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 hover:border-primary/30 rounded-full transition-colors whitespace-nowrap min-w-0"
+                        className="flex-shrink-0 px-2 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 hover:border-primary/30 rounded-full transition-colors whitespace-nowrap min-w-0"
                       >
                         {question}
                       </button>
@@ -397,17 +396,17 @@ export function AskReviewsInterface() {
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder="Ask anything about the hotel reviews..."
-                  className="min-h-[80px] max-h-[200px] resize-none pr-12 border-border w-full"
+                  className="min-h-[60px] sm:min-h-[80px] max-h-[150px] sm:max-h-[200px] resize-none pr-12 border-border w-full text-sm sm:text-base"
                   disabled={isLoading}
                 />
                 <Button
                   onClick={handleSubmit}
                   disabled={!inputValue.trim() || isLoading}
                   size="icon"
-                  className="absolute bottom-3 right-3 h-9 w-9 bg-primary hover:bg-primary/90 shadow-sm"
+                  className="absolute bottom-2 sm:bottom-3 right-2 sm:right-3 h-8 w-8 sm:h-9 sm:w-9 bg-primary hover:bg-primary/90 shadow-sm"
                 >
                   {isLoading ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Loader2 className="w-3 h-3 sm:w-4 sm:h-4 animate-spin" />
                   ) : (
                     <SendIcon />
                   )}
@@ -415,18 +414,54 @@ export function AskReviewsInterface() {
               </div>
 
               <div className="flex items-center justify-between mt-2 text-xs text-muted-foreground">
-                <span>Press Enter to send, Shift+Enter for new line</span>
+                <span className="hidden sm:inline">Press Enter to send, Shift+Enter for new line</span>
+                <span className="sm:hidden">Tap to send</span>
                 <span>{inputValue.length}/1000</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Matched Reviews - Right Side */}
-        <div className="w-96 h-full">
+        {/* Matched Reviews - Right Side - Hidden on mobile */}
+        <div className="hidden lg:block w-96 h-full">
           <MatchedReviews reviews={currentMatchedReviews} />
         </div>
       </div>
+
+      {/* Mobile Reviews Tab */}
+      {currentMatchedReviews.length > 0 && (
+        <div className="lg:hidden fixed bottom-20 right-4 z-50">
+          <button
+            onClick={() => setShowMobileReviews(!showMobileReviews)}
+            className="bg-primary text-primary-foreground px-3 py-2 rounded-full shadow-lg text-sm font-medium"
+          >
+            Reviews ({currentMatchedReviews.length})
+          </button>
+        </div>
+      )}
+
+      {/* Mobile Reviews Modal */}
+      {showMobileReviews && (
+        <div className="lg:hidden fixed inset-0 bg-black/50 z-50" onClick={() => setShowMobileReviews(false)}>
+          <div 
+            className="fixed bottom-0 left-0 right-0 bg-background rounded-t-lg max-h-[70vh] overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-4 border-b border-border flex items-center justify-between">
+              <h3 className="font-medium">Matched Reviews</h3>
+              <button 
+                onClick={() => setShowMobileReviews(false)}
+                className="text-muted-foreground hover:text-foreground"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="overflow-y-auto max-h-[calc(70vh-60px)]">
+              <MatchedReviews reviews={currentMatchedReviews} />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -26,7 +26,7 @@ export function Navigation() {
   ];
 
   return (
-    <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-10">
+    <div className="absolute top-4 sm:top-6 left-1/2 transform -translate-x-1/2 z-10">
       <motion.div
         className="flex items-center bg-card/80 border border-border rounded-full shadow-lg backdrop-blur-sm p-0.5 gap-0.5"
         onHoverStart={() => setIsHovered(true)}

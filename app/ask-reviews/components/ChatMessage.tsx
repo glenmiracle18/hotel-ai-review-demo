@@ -54,7 +54,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
         <Card className={`
           ${isUser 
             ? 'bg-muted border-muted-foreground/20' 
-            : 'bg-card border-border'
+            : 'bg-card border-0 sm:border border-border'
           }
         `}>
           <div className="p-4">
